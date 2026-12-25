@@ -1,0 +1,8 @@
+---
+---
+@import "{{ site.theme }}";
+
+/* Màn hình điện thoại: bảng và code tự cuộn ngang, không làm vỡ trang */
+.main-content table { display: block; max-width: 100%; overflow-x: auto; }
+.main-content pre, .main-content .highlight { max-width: 100%; overflow-x: auto; }
+.main-content { overflow-wrap: break-word; }
