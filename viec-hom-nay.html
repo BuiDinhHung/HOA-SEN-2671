@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Việc hôm nay</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#161615,#f1f1ec);--soft:light-dark(#ebebe7,#2a2a28);--line:light-dark(#8b8b86,#74746f)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Be Vietnam Pro",system-ui,sans-serif}
+header{background:#ffe600;color:#161615;padding:18px max(4vw,16px)}header a{color:inherit}
+h1{margin:4px 0 0;font-size:clamp(28px,6vw,40px);line-height:1.15}header p{margin:6px 0 0}
+main{max-width:680px;margin:auto;padding:20px 16px 64px}
+h2{font-size:19px;margin:26px 0 8px}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;gap:6px;margin:0 0 8px}
+label{flex:1;min-width:0;display:flex;gap:14px;align-items:center;padding:12px 14px;min-height:56px;background:var(--soft);cursor:pointer;overflow-wrap:anywhere}
+input[type=checkbox]{width:26px;height:26px;flex:none;margin:0;accent-color:#161615}
+@media(prefers-color-scheme:dark){input[type=checkbox]{accent-color:#ffe600}}
+:checked+span{text-decoration:line-through;opacity:.7}
+small{display:block;font-size:15px}
+button{font:inherit;color:inherit;background:var(--soft);border:0;min-height:48px;padding:8px 16px;cursor:pointer}
+form{display:flex;gap:8px;margin-top:10px}
+input[type=text]{font:inherit;flex:1;min-width:0;color:inherit;background:var(--bg);border:2px solid var(--line);min-height:48px;padding:6px 12px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600;min-height:32px}
+blockquote{margin:10px 0;padding:14px;background:var(--soft);user-select:all;-webkit-user-select:all}
+a{color:inherit}
+</style>
+</head>
+<body>
+<header><!--back--><a href="./">← Trang chủ</a><!--/back--><h1>Việc hôm nay</h1><p id="d"></p></header>
+<main>
+<p id="p" role="status"></p>
+<div id="l"></div>
+<h2>Thêm việc của bạn</h2>
+<form id="f"><input type="text" id="n" maxlength="120" aria-label="Việc muốn thêm" placeholder="Ví dụ: giặt đồ"><button>Thêm</button></form>
+<h2>7 ngày gần đây</h2>
+<p id="w"></p>
+<!--more--><!--/more-->
+<p><small>Danh sách tự làm mới lúc 4 giờ sáng. Dữ liệu chỉ lưu trên trình duyệt này.</small></p>
+</main>
+<script>
+// Mỗi việc: [id, tên, ghi chú, chỉ làm một lần?]
+const DATA=/*data*/[
+ ['Sáng',[['an','Ăn sáng','Dậy trễ cũng được, có ăn là tính.'],['dibo','Ra ngoài đi bộ 15 phút','']]],
+ ['Trước trưa',[['tin','Gửi tin nhắn đã soạn','Việc quan trọng nhất.',1]]],
+ ['Chiều',[['don','Dọn điện thoại','',1],['hoc','Học 25 phút','<a href="luyen-tap.html#csdl">Làm 5 câu Cơ sở dữ liệu</a> là đủ.']]],
+ ['Tối',[['giu','Giữ được lời hứa với mình hôm nay',''],['sac','Sạc điện thoại xa giường',''],['ngu','Lên giường đúng giờ','Chưa ngủ được thì nằm nghỉ, thở chậm.']]]
+]/*/data*/;
+const KEY='hk2671-ngay',$=i=>document.getElementById(i);
+let db={days:{},own:[]},ok=true;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)db={...db,...s}}catch{ok=false}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db));ok=true}catch{ok=false}};
+// Ngày mới bắt đầu lúc 4 giờ sáng, thức khuya vẫn tính vào ngày cũ.
+const day=(back=0)=>{const d=new Date(Date.now()-4*36e5);d.setDate(d.getDate()-back);return d};
+const key=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+let shown;
+const count=()=>{const c=[...document.querySelectorAll('#l input')],n=c.filter(x=>x.checked).length;
+ $('p').innerHTML=`<b>Xong ${n}/${c.length} việc.</b> ${n===0?'Bắt đầu bằng việc dễ nhất.':n===c.length?'Hôm nay bạn đã làm hết. Nghỉ thôi.':'Làm được việc nào hay việc đó.'}${ok?'':' <b>Trình duyệt này không lưu được, đóng trang là mất.</b>'}`;
+ $('w').innerHTML=Array.from({length:7},(_,i)=>{const d=day(6-i);return `${d.getDate()}/${d.getMonth()+1}: <b>${(db.days[key(d)]||[]).length}</b>`}).join(' · ')};
+const draw=()=>{const t=key(day());shown=t;const done=db.days[t]||[];
+ const before=new Set(Object.entries(db.days).filter(([k])=>k<t).flatMap(([,v])=>v));
+ $('d').textContent=day().toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'numeric',year:'numeric'});
+ const G=[...DATA,...(db.own.length?[['Việc của bạn',db.own.map(o=>[o.id,esc(o.t),'',0,1])]]:[])];
+ $('l').innerHTML=G.map(([g,L])=>{L=L.filter(x=>!(x[3]&&before.has(x[0])));return L.length?`<h2>${g}</h2><ul>`+L.map(([id,n,s,,own])=>`<li><label><input type="checkbox" data-id="${id}" ${done.includes(id)?'checked':''}><span>${n}${s?`<small>${s}</small>`:''}</span></label>${own?`<button type="button" data-x="${id}" aria-label="Bỏ việc: ${n}">Bỏ</button>`:''}</li>`).join('')+'</ul>':''}).join('');count()};
+$('l').onchange=e=>{const id=e.target.dataset.id,c=e.target.checked;if(shown!==key(day()))return draw();
+ const s=new Set(db.days[shown]);c?s.add(id):s.delete(id);db.days[shown]=[...s];save();count()};
+$('l').onclick=e=>{const x=e.target.dataset.x;if(x){db.own=db.own.filter(o=>o.id!==x);save();draw();$('n').focus()}};
+$('f').onsubmit=e=>{e.preventDefault();const t=$('n').value.trim();if(!t)return;db.own.push({id:'o'+Date.now(),t});$('n').value='';save();draw()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&shown!==key(day()))draw()});
+draw();
+</script>
+</body>
+</html>

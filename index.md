@@ -2,6 +2,10 @@
 title: Học kỳ 1 - Năm học 2026-2027 (2671)
 ---
 
+## Việc hôm nay
+
+**[Mở danh sách việc trong ngày](viec-hom-nay.html)**
+
 ## Luyện tập
 
 **[Mở trang luyện tập](luyen-tap.html)**: chọn đáp án trắc nghiệm hoặc viết tay câu tự luận, xác nhận rồi mới hiện lời giải để đối chiếu.
