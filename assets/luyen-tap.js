@@ -66,7 +66,7 @@
       <ol class="lt-grid" aria-label="Danh sách câu">${list.map((x, i) => { const s = state(x); return `<li>${btn('go', `${i + 1}${s ? `<br>${sym[s]}` : ''}`, s, `data-n="${i}" aria-pressed="${i === v.i}" aria-label="Câu ${i + 1}, ${say[s]}"`)}</li>`; }).join('')}</ol>
       ${q ? `<h2 tabindex="-1">Câu ${v.i + 1}/${list.length} · ${esc(q.g)}</h2>${v.k === 'm' ? mcqHtml(q) : essayHtml(q)}` : `<p>${v.only ? 'Không có câu sai nào ở phần này.' : 'Chưa có câu hỏi.'}</p>`}
       ${wipe ? `<div class="lt-ask"><p>Xóa kết quả <b>${v.k === 'm' ? 'trắc nghiệm' : 'tự luận'} môn ${SUB[v.s]}</b> để làm lại từ đầu?</p><div class="lt-row" style="margin:0">${btn('wipe2', 'Xóa kết quả')}${btn('unwipe', 'Giữ lại')}</div></div>` : S.some(Boolean) ? `<div class="lt-row">${btn('wipe', 'Làm lại từ đầu phần này')}</div>` : ''}`;
-    if (focus) { const h = root.querySelector('h2'); if (h) { h.focus({ preventScroll: true }); const nav = document.querySelector('nav')?.offsetHeight || 0; scrollTo(0, h.getBoundingClientRect().top + scrollY - nav - 14); } }
+    if (focus) { const h = root.querySelector('h2'); if (h) { h.focus({ preventScroll: true }); const nav = ['nav', '.lich-thanh'].reduce((h, s) => h + (document.querySelector(s)?.offsetHeight || 0), 0); scrollTo(0, h.getBoundingClientRect().top + scrollY - nav - 14); } }
   };
 
   // Phần có quá nhiều câu thì mở sẵn chương đầu cho gọn.
