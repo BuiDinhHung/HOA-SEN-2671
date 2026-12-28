@@ -20,7 +20,7 @@ label{flex:1;min-width:0;display:flex;gap:14px;align-items:center;padding:12px 1
 input[type=checkbox]{width:26px;height:26px;flex:none;margin:0;accent-color:#161615}
 @media(prefers-color-scheme:dark){input[type=checkbox]{accent-color:#ffe600}}
 :checked+span{text-decoration:line-through;opacity:.7}
-small{display:block;font-size:15px}
+small{display:block;font-size:15px}small a{display:inline-block;padding:4px 0}
 button{font:inherit;color:inherit;background:var(--soft);border:0;min-height:48px;padding:8px 16px;cursor:pointer}
 form{display:flex;gap:8px;margin-top:10px}
 input[type=text]{font:inherit;flex:1;min-width:0;color:inherit;background:var(--bg);border:2px solid var(--line);min-height:48px;padding:6px 12px}
@@ -46,11 +46,30 @@ a{color:inherit}
 <script>
 // Mỗi việc: [id, tên, ghi chú, chỉ làm một lần?]
 const DATA=/*data*/[
- ['Sáng',[['an','Ăn sáng','Dậy trễ cũng được, có ăn là tính.'],['dibo','Ra ngoài đi bộ 15 phút','']]],
- ['Trước trưa',[['tin','Gửi tin nhắn đã soạn','Việc quan trọng nhất.',1]]],
- ['Chiều',[['don','Dọn điện thoại','',1],['hoc','Học 25 phút','<a href="luyen-tap.html#csdl">Làm 5 câu Cơ sở dữ liệu</a> là đủ.']]],
- ['Tối',[['giu','Giữ được lời hứa với mình hôm nay',''],['sac','Sạc điện thoại xa giường',''],['ngu','Lên giường đúng giờ','Chưa ngủ được thì nằm nghỉ, thở chậm.']]]
+ ['Sáng',[['an','Ăn sáng','']]],
+ ['Trưa',[['tin','Gửi tin nhắn đã soạn','Việc quan trọng nhất.',1]]],
+ ['Chiều',[['don','Dọn điện thoại','',1],['dibo','Đi bộ 15 phút','']]],
+ ['Tối',[['giu','Giữ được lời hứa với mình hôm nay',''],['sac','22:30 sạc điện thoại xa giường, đi ngủ','Chưa ngủ được thì nằm nghỉ, thở chậm.']]]
 ]/*/data*/;
+const LINK=/*link*/{csdl:'luyen-tap.html#csdl',htmt:'luyen-tap.html#htmt',hqt:'luyen-tap.html#hqt',hdh:'luyen-tap.html#hdh',doc:'HK1_2026-2027_2671/'}/*/link*/;
+const a=(k,t,f='')=>`<a href="${LINK[k]+f}">${t}</a>`,TN=k=>a(k,'Mở luyện tập');
+// Bài học theo ngày: ngày -> buổi -> [việc, ghi chú]
+const PLAN={
+ '2026-12-28':{'Trưa':[['12:20 Làm lại 7 câu sai Cơ sở dữ liệu',TN('csdl')+', bấm Chỉ câu sai. Đúng 5/7 là tốt.']],'Chiều':[['Trước 17:00: xem lại lịch thi trên trang trường','Có sai thì báo trường hôm nay.']],'Tối':[['19:30 Đọc lý thuyết phần ERD và SQL',a('doc','Mở lý thuyết','CSDL_ly-thuyet.html')+', 25 phút.'],['20:05 Viết tay SELECT đề 1, câu 1 và 2',TN('csdl')+', chọn Tự luận. Mệt thì bỏ.']]},
+ '2026-12-29':{'Trưa':[['12:20 Hệ quản trị CSDL: 15 câu trắc nghiệm',TN('hqt')]],'Tối':[['19:30 Đọc index, IF…ELSE, function',a('doc','Mở lý thuyết','HeQTCSDL_ly-thuyet.html')],['20:05 Viết tay 1 function',TN('hqt')+', chọn Tự luận.']]},
+ '2026-12-30':{'Trưa':[['12:20 Hệ quản trị CSDL: làm lại câu sai',TN('hqt')]],'Tối':[['19:30 Viết tay 1 stored procedure',TN('hqt')+', chọn Tự luận.'],['20:05 Đọc trigger, cursor, phân quyền',a('doc','Mở lý thuyết','HeQTCSDL_ly-thuyet.html')]]},
+ '2026-12-31':{'Trưa':[['12:20 Hệ điều hành: chương 3',TN('hdh')]],'Tối':[['19:30 Hệ điều hành: chương 5',TN('hdh')],['20:05 Vẽ tay Gantt SRTF',TN('hdh')+', chọn Tự luận.']]},
+ '2027-01-01':{'Sáng':[['9:00 Hệ điều hành: chương 9, 10',TN('hdh')]],'Chiều':[['14:30 Kẻ bảng LRU, FIFO',TN('hdh')+', chọn Tự luận.'],['15:15 Viết tay SELECT đề 1, câu 3 đến 6',TN('csdl')]]},
+ '2027-01-02':{'Sáng':[['9:00 Hệ điều hành: chương 11, 13',TN('hdh')]],'Chiều':[['14:30 Hệ điều hành: chương 14, bài đổi địa chỉ',TN('hdh')]]},
+ '2027-01-03':{'Sáng':[['9:00 Hệ thống máy tính: mạch logic, bộ nhớ',a('doc','Mở lý thuyết','HeThongMayTinh_ly-thuyet.html')]],'Chiều':[['14:30 Lệnh Y86, pipeline',a('doc','Mở lý thuyết','HeThongMayTinh_ly-thuyet.html')]]},
+ '2027-01-04':{'Trưa':[['12:20 Hệ thống máy tính: 15 câu trắc nghiệm',TN('htmt')]],'Tối':[['19:30 Bài tính pipeline, thời gian đĩa',TN('htmt')+', chọn Tự luận.']]},
+ '2027-01-05':{'Trưa':[['12:20 Cơ sở dữ liệu: làm lại câu sai',TN('csdl')]],'Tối':[['19:30 Làm đề 2, bấm giờ 60 phút',TN('csdl')+', chọn Tự luận.']]},
+ '2027-01-06':{'Trưa':[['12:20 Hệ quản trị CSDL: làm lại câu sai',TN('hqt')]],'Tối':[['19:30 Viết 1 function và 1 procedure, không nhìn bài',TN('hqt')+' để đối chiếu.']]},
+ '2027-01-07':{'Trưa':[['12:20 Hệ điều hành: làm lại câu sai',TN('hdh')]],'Tối':[['19:30 Bài LRU, Round Robin',TN('hdh')+', chọn Tự luận.']]},
+ '2027-01-08':{'Tối':[['19:30 Xem lại Cơ sở dữ liệu, Hệ thống máy tính',TN('csdl')+' · '+a('htmt','Hệ thống máy tính')],['Soạn thẻ sinh viên, bút, đặt báo thức','22:00 ngủ.']]},
+ '2027-01-09':{'Sáng':[['9:00 Có mặt, 9:30 thi Cơ sở dữ liệu','']],'Trưa':[['Ăn trưa, 12:45 có mặt, 13:15 thi Hệ thống máy tính','']],'Tối':[['19:30 Xem nhẹ Hệ quản trị CSDL, Hệ điều hành','Ngủ sớm.']]},
+ '2027-01-10':{'Sáng':[['9:00 Có mặt, 9:30 thi Hệ quản trị CSDL','']],'Trưa':[['Ăn trưa, 12:45 có mặt, 13:15 thi Hệ điều hành','']],'Tối':[['Nghỉ. Bạn thi xong rồi.','']]}
+};
 const KEY='hk2671-ngay',$=i=>document.getElementById(i);
 let db={days:{},own:[]},ok=true;
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)db={...db,...s}}catch{ok=false}
@@ -66,7 +85,8 @@ const count=()=>{const c=[...document.querySelectorAll('#l input')],n=c.filter(x
 const draw=()=>{const t=key(day());shown=t;const done=db.days[t]||[];
  const before=new Set(Object.entries(db.days).filter(([k])=>k<t).flatMap(([,v])=>v));
  $('d').textContent=day().toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'numeric',year:'numeric'});
- const G=[...DATA,...(db.own.length?[['Việc của bạn',db.own.map(o=>[o.id,esc(o.t),'',0,1])]]:[])];
+ const T=PLAN[t]||{};let k=0;
+ const G=[...DATA.map(([g,L])=>[g,[...(T[g]||[]).map(([n,s])=>[t+'-'+k++,n,s]),...L]]),...(db.own.length?[['Việc của bạn',db.own.map(o=>[o.id,esc(o.t),'',0,1])]]:[])];
  $('l').innerHTML=G.map(([g,L])=>{L=L.filter(x=>!(x[3]&&before.has(x[0])));return L.length?`<h2>${g}</h2><ul>`+L.map(([id,n,s,,own])=>`<li><label><input type="checkbox" data-id="${id}" ${done.includes(id)?'checked':''}><span>${n}${s?`<small>${s}</small>`:''}</span></label>${own?`<button type="button" data-x="${id}" aria-label="Bỏ việc: ${n}">Bỏ</button>`:''}</li>`).join('')+'</ul>':''}).join('');count()};
 $('l').onchange=e=>{const id=e.target.dataset.id,c=e.target.checked;if(shown!==key(day()))return draw();
  const s=new Set(db.days[shown]);c?s.add(id):s.delete(id);db.days[shown]=[...s];save();count()};
