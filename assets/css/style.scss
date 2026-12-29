@@ -6,3 +6,7 @@
 .main-content table { display: block; max-width: 100%; overflow-x: auto; }
 .main-content pre, .main-content .highlight { max-width: 100%; overflow-x: auto; }
 .main-content { overflow-wrap: break-word; }
+
+/* Nút hiện đáp án */
+.main-content summary { display: list-item; cursor: pointer; margin: 0 0 1rem; padding: 12px 14px; list-style: disclosure-closed inside; background: #ffe600; color: #161615; font-weight: 700; }
+.main-content details[open] > summary { list-style-type: disclosure-open; }

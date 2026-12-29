@@ -56,7 +56,7 @@ const a=(k,t,f='')=>`<a href="${LINK[k]+f}">${t}</a>`,TN=k=>a(k,'Mở luyện t�
 // Bài học theo ngày: ngày -> buổi -> [việc, ghi chú]
 const PLAN={
  '2026-12-28':{'Trưa':[['12:20 Làm lại 7 câu sai Cơ sở dữ liệu',TN('csdl')+', bấm Chỉ câu sai. Đúng 5/7 là tốt.']],'Chiều':[['Trước 17:00: xem lại lịch thi trên trang trường','Có sai thì báo trường hôm nay.']],'Tối':[['19:30 Đọc lý thuyết phần ERD và SQL',a('doc','Mở lý thuyết','CSDL_ly-thuyet.html')+', 25 phút.'],['20:05 Viết tay SELECT đề 1, câu 1 và 2',TN('csdl')+', chọn Tự luận. Mệt thì bỏ.']]},
- '2026-12-29':{'Trưa':[['12:20 Hệ quản trị CSDL: 15 câu trắc nghiệm',TN('hqt')]],'Tối':[['19:30 Đọc index, IF…ELSE, function',a('doc','Mở lý thuyết','HeQTCSDL_ly-thuyet.html')],['20:05 Viết tay 1 function',TN('hqt')+', chọn Tự luận.']]},
+ '2026-12-29':{'Tối':[['21:00 Đọc phần 1: index, IF…ELSE, function',a('doc','Mở bài học hôm nay','HeQTCSDL_bai-hoc-29-12.html')+', 25 phút.'],['21:30 Làm bài 1, 2, 3 ra giấy','Cùng trang đó. Bài 4 để mai nếu mệt.']]},
  '2026-12-30':{'Trưa':[['12:20 Hệ quản trị CSDL: làm lại câu sai',TN('hqt')]],'Tối':[['19:30 Viết tay 1 stored procedure',TN('hqt')+', chọn Tự luận.'],['20:05 Đọc trigger, cursor, phân quyền',a('doc','Mở lý thuyết','HeQTCSDL_ly-thuyet.html')]]},
  '2026-12-31':{'Trưa':[['12:20 Hệ điều hành: chương 3',TN('hdh')]],'Tối':[['19:30 Hệ điều hành: chương 5',TN('hdh')],['20:05 Vẽ tay Gantt SRTF',TN('hdh')+', chọn Tự luận.']]},
  '2027-01-01':{'Sáng':[['9:00 Hệ điều hành: chương 9, 10',TN('hdh')]],'Chiều':[['14:30 Kẻ bảng LRU, FIFO',TN('hdh')+', chọn Tự luận.'],['15:15 Viết tay SELECT đề 1, câu 3 đến 6',TN('csdl')]]},
