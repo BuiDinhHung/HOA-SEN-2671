@@ -10,3 +10,6 @@
 /* Nút hiện đáp án */
 .main-content summary { display: list-item; cursor: pointer; margin: 0 0 1rem; padding: 12px 14px; list-style: disclosure-closed inside; background: #ffe600; color: #161615; font-weight: 700; }
 .main-content details[open] > summary { list-style-type: disclosure-open; }
+
+/* Bấm lối tắt thì tiêu đề không bị thanh lịch thi che */
+.main-content h2, .main-content h3 { scroll-margin-top: 64px; }

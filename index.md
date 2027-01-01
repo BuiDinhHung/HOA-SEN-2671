@@ -10,6 +10,10 @@ title: Học kỳ 1 - Năm học 2026-2027 (2671)
 
 **[Mở trang luyện tập](luyen-tap.html)**: chọn đáp án trắc nghiệm hoặc viết tay câu tự luận, xác nhận rồi mới hiện lời giải để đối chiếu.
 
+## Học lại từ đầu
+
+**[Tổng hợp 4 môn trong một trang](HK1_2026-2027_2671/Tong-hop-tu-dau.md)**: phần cốt lõi phải thuộc, kèm câu tự kiểm.
+
 ## Tài liệu ôn thi
 
 | Môn | Giờ thi | Đọc lý thuyết | Luyện tập và bài mẫu |

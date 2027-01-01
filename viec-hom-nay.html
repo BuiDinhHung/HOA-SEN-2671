@@ -52,22 +52,22 @@ const DATA=/*data*/[
  ['Tối',[['giu','Giữ được lời hứa với mình hôm nay',''],['sac','22:30 sạc điện thoại xa giường, đi ngủ','Chưa ngủ được thì nằm nghỉ, thở chậm.']]]
 ]/*/data*/;
 const LINK=/*link*/{csdl:'luyen-tap.html#csdl',htmt:'luyen-tap.html#htmt',hqt:'luyen-tap.html#hqt',hdh:'luyen-tap.html#hdh',doc:'HK1_2026-2027_2671/'}/*/link*/;
-const a=(k,t,f='')=>`<a href="${LINK[k]+f}">${t}</a>`,TN=k=>a(k,'Mở luyện tập');
+const a=(k,t,f='')=>`<a href="${LINK[k]+f}">${t}</a>`,TN=k=>a(k,'Mở luyện tập'),TH=k=>a('doc','Mở tổng hợp','Tong-hop-tu-dau.html#'+k);
 // Bài học theo ngày: ngày -> buổi -> [việc, ghi chú]
 const PLAN={
  '2026-12-28':{'Trưa':[['12:20 Làm lại 7 câu sai Cơ sở dữ liệu',TN('csdl')+', bấm Chỉ câu sai. Đúng 5/7 là tốt.']],'Chiều':[['Trước 17:00: xem lại lịch thi trên trang trường','Có sai thì báo trường hôm nay.']],'Tối':[['19:30 Đọc lý thuyết phần ERD và SQL',a('doc','Mở lý thuyết','CSDL_ly-thuyet.html')+', 25 phút.'],['20:05 Viết tay SELECT đề 1, câu 1 và 2',TN('csdl')+', chọn Tự luận. Mệt thì bỏ.']]},
  '2026-12-29':{'Tối':[['21:00 Đọc phần 1: index, IF…ELSE, function',a('doc','Mở bài học hôm nay','HeQTCSDL_bai-hoc-29-12.html')+', 25 phút.'],['21:30 Làm bài 1, 2, 3 ra giấy','Cùng trang đó. Bài 4 để mai nếu mệt.']]},
  '2026-12-30':{'Trưa':[['12:20 Hệ quản trị CSDL: làm lại câu sai',TN('hqt')]],'Tối':[['19:30 Viết tay 1 stored procedure',TN('hqt')+', chọn Tự luận.'],['20:05 Đọc trigger, cursor, phân quyền',a('doc','Mở lý thuyết','HeQTCSDL_ly-thuyet.html')]]},
  '2026-12-31':{'Trưa':[['12:20 Hệ điều hành: chương 3',TN('hdh')]],'Tối':[['19:30 Hệ điều hành: chương 5',TN('hdh')],['20:05 Vẽ tay Gantt SRTF',TN('hdh')+', chọn Tự luận.']]},
- '2027-01-01':{'Sáng':[['9:00 Hệ điều hành: chương 9, 10',TN('hdh')]],'Chiều':[['14:30 Kẻ bảng LRU, FIFO',TN('hdh')+', chọn Tự luận.'],['15:15 Viết tay SELECT đề 1, câu 3 đến 6',TN('csdl')]]},
- '2027-01-02':{'Sáng':[['9:00 Hệ điều hành: chương 11, 13',TN('hdh')]],'Chiều':[['14:30 Hệ điều hành: chương 14, bài đổi địa chỉ',TN('hdh')]]},
- '2027-01-03':{'Sáng':[['9:00 Hệ thống máy tính: mạch logic, bộ nhớ',a('doc','Mở lý thuyết','HeThongMayTinh_ly-thuyet.html')]],'Chiều':[['14:30 Lệnh Y86, pipeline',a('doc','Mở lý thuyết','HeThongMayTinh_ly-thuyet.html')]]},
- '2027-01-04':{'Trưa':[['12:20 Hệ thống máy tính: 15 câu trắc nghiệm',TN('htmt')]],'Tối':[['19:30 Bài tính pipeline, thời gian đĩa',TN('htmt')+', chọn Tự luận.']]},
- '2027-01-05':{'Trưa':[['12:20 Cơ sở dữ liệu: làm lại câu sai',TN('csdl')]],'Tối':[['19:30 Làm đề 2, bấm giờ 60 phút',TN('csdl')+', chọn Tự luận.']]},
- '2027-01-06':{'Trưa':[['12:20 Hệ quản trị CSDL: làm lại câu sai',TN('hqt')]],'Tối':[['19:30 Viết 1 function và 1 procedure, không nhìn bài',TN('hqt')+' để đối chiếu.']]},
- '2027-01-07':{'Trưa':[['12:20 Hệ điều hành: làm lại câu sai',TN('hdh')]],'Tối':[['19:30 Bài LRU, Round Robin',TN('hdh')+', chọn Tự luận.']]},
- '2027-01-08':{'Tối':[['19:30 Xem lại Cơ sở dữ liệu, Hệ thống máy tính',TN('csdl')+' · '+a('htmt','Hệ thống máy tính')],['Soạn thẻ sinh viên, bút, đặt báo thức','22:00 ngủ.']]},
- '2027-01-09':{'Sáng':[['9:00 Có mặt, 9:30 thi Cơ sở dữ liệu','']],'Trưa':[['Ăn trưa, 12:45 có mặt, 13:15 thi Hệ thống máy tính','']],'Tối':[['19:30 Xem nhẹ Hệ quản trị CSDL, Hệ điều hành','Ngủ sớm.']]},
+ '2027-01-01':{'Tối':[['19:15 Cơ sở dữ liệu: đọc phần SELECT',TH('csdl')+', 30 phút.'],['19:55 Viết tay SELECT đề 1, câu 1 đến 3',TN('csdl')+', chọn Tự luận.'],['20:40 Viết tay SELECT đề 1, câu 4 đến 6','Nghỉ 10 phút trước khi làm. Xong lúc 21:15.']]},
+ '2027-01-02':{'Sáng':[['8:30 Hệ quản trị CSDL: đọc tổng hợp',TH('hqt')+', 45 phút.'],['9:25 Chép khung function, viết tay 1 function',TN('hqt')+', chọn Tự luận.'],['10:20 Chép khung procedure, viết tay 1 procedure','Xong lúc 11:15.']],'Chiều':[['14:00 Hệ điều hành: chương 3, 5',TH('hdh')+' rồi '+TN('hdh')],['15:10 Bài Gantt: SRTF, Round Robin',TN('hdh')+', chọn Tự luận.'],['16:00 Hệ điều hành: chương 9, 10','Xong lúc 17:00.']],'Tối':[['19:30 Trắc nghiệm Hệ quản trị CSDL, 15 câu',TN('hqt')+'. Sau đó nghỉ.']]},
+ '2027-01-03':{'Sáng':[['8:30 Hệ thống máy tính: đọc tổng hợp',TH('htmt')+', 45 phút.'],['9:25 Mạch logic, thời gian đĩa',TN('htmt')+', chọn Tự luận.'],['10:20 Mã hóa lệnh, pipeline','Xong lúc 11:15.']],'Chiều':[['14:00 Hệ điều hành: chương 11, 13, 14',TH('hdh')+' rồi '+TN('hdh')],['15:20 Vẽ tay ERD thư viện',TN('csdl')+', chọn Tự luận.'],['16:10 Kẻ bảng LRU, đổi địa chỉ',TN('hdh')+', chọn Tự luận. Xong lúc 17:00.']],'Tối':[['19:30 Trắc nghiệm Hệ thống máy tính, 15 câu',TN('htmt')+'. Sau đó nghỉ.']]},
+ '2027-01-04':{'Trưa':[['12:20 Trắc nghiệm Cơ sở dữ liệu: câu sai',TN('csdl')]],'Tối':[['19:30 Lý thuyết CSDL: khóa, dạng chuẩn, 3 mức',TH('csdl')],['20:05 Vẽ tay ERD công ty',TN('csdl')+', chọn Tự luận.']]},
+ '2027-01-05':{'Trưa':[['12:20 Hệ điều hành: câu sai',TN('hdh')]],'Tối':[['19:30 CSDL: làm đề 2, bấm giờ 60 phút',TN('csdl')+', chọn Tự luận.']]},
+ '2027-01-06':{'Trưa':[['12:20 Hệ quản trị CSDL: câu sai',TN('hqt')]],'Tối':[['19:30 Viết 1 function và 1 procedure, không nhìn bài',TN('hqt')+' để đối chiếu.'],['20:20 Trigger, cursor, phân quyền',TH('hqt')]]},
+ '2027-01-07':{'Trưa':[['12:20 Hệ điều hành: câu sai',TN('hdh')]],'Tối':[['19:30 Hệ thống máy tính: làm lại bài tính',TN('htmt')+', chọn Tự luận.'],['20:05 Hệ điều hành: câu sai còn lại',TN('hdh')]]},
+ '2027-01-08':{'Tối':[['19:30 Đọc lại tổng hợp CSDL, Hệ thống máy tính',TH('csdl')+', không học mới.'],['Soạn thẻ sinh viên, bút, đặt báo thức','22:00 ngủ.']]},
+ '2027-01-09':{'Sáng':[['9:00 Có mặt, 9:30 thi Cơ sở dữ liệu','']],'Trưa':[['Ăn trưa, 12:45 có mặt, 13:15 thi Hệ thống máy tính','']],'Tối':[['19:30 Xem nhẹ Hệ quản trị CSDL, Hệ điều hành',TH('hqt')+'. Ngủ sớm.']]},
  '2027-01-10':{'Sáng':[['9:00 Có mặt, 9:30 thi Hệ quản trị CSDL','']],'Trưa':[['Ăn trưa, 12:45 có mặt, 13:15 thi Hệ điều hành','']],'Tối':[['Nghỉ. Bạn thi xong rồi.','']]}
 };
 const KEY='hk2671-ngay',$=i=>document.getElementById(i);
